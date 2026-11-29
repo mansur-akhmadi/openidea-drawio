@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>draw.io</title>
+  <link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    /* The IDE's editor background behind dark diagrams. */
+    body { --dark-color: var(--openidea-bg, #121212); }
+    #openidea-error {
+      position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+      padding: 24px; box-sizing: border-box; text-align: center; white-space: pre-wrap;
+      background: var(--openidea-bg, Canvas); color: var(--openidea-fg, CanvasText);
+      font: var(--openidea-font-size, 13px) var(--openidea-font-ui, sans-serif);
+    }
+    #openidea-notice {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 10; padding: 6px 12px;
+      background: var(--openidea-danger, #c62828); color: #fff; border-radius: 0 0 4px 4px;
+      font: var(--openidea-font-size, 13px) var(--openidea-font-ui, sans-serif);
+    }
+    #openidea-error[hidden], #openidea-notice[hidden] { display: none; }
+  </style>
+  <!-- The loader's globals (urlParams, mxscript), the settings, draw.io; the IDE glue is at the end of the body. -->
+  <script src="openidea/boot.js"></script>
+  <script src="js/PreConfig.js"></script>
+  <!-- Split by the build into parts the package can hold (8 MiB a file). -->
+  <script src="js/app.min.js"></script>
+  <script src="js/PostConfig.js"></script>
+</head>
+<body class="geEditor">
+  <div id="openidea-error" hidden></div>
+  <div id="openidea-notice" role="alert" hidden></div>
+  <script src="openidea/diagram.js"></script>
+  <script src="openidea/sync.js"></script>
+  <script src="openidea/main.js"></script>
+</body>
+</html>

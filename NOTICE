@@ -1,0 +1,25 @@
+Diagrams (.drawio) for OpenIDEA
+Copyright 2026 Mansur Akhmadi
+
+This product bundles draw.io 32.7.4 (https://github.com/jgraph/drawio),
+Copyright (c) JGraph Holdings Ltd and draw.io AG,
+licensed under the Apache License, Version 2.0 (the LICENSE file).
+
+The package's web/ directory is the web application of that release
+(draw.war, https://github.com/jgraph/drawio/releases/tag/v32.7.4) with these
+changes, made by scripts/build.js:
+- files the editor does not use are left out (server, other pages, service
+  worker, development sources, viewer and integration bundles, source maps);
+- js/app.min.js is split, unchanged, into js/app.min.1.js and js/app.min.2.js;
+- js/PreConfig.js and js/PostConfig.js are replaced by this project's;
+- openidea/boot.js is adapted from draw.io's js/bootstrap.js.
+
+draw.io's icon sets and stencil libraries (web/stencils, web/shapes, web/img)
+are provided under the terms in their LICENSE files; its diagram templates
+(web/templates) under Creative Commons Attribution 4.0 (web/templates/LICENSE).
+draw.io includes third-party libraries under their own licenses, among them
+libavoid (LGPL-2.1, web/js/libavoid-js/LICENSE, source at
+https://github.com/mjwybrow/adaptagrams) and ELK (EPL-2.0).
+
+draw.io is a registered trademark. This project is not affiliated with,
+endorsed by or sponsored by draw.io.

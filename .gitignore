@@ -1,0 +1,8 @@
+node_modules/
+# Built by `node scripts/build.js` from the pinned draw.io release.
+build/
+web/
+# Packages and signing keys.
+*.oiplugin
+*.key
+*.pem

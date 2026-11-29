@@ -1,0 +1,34 @@
+id = "mansur.drawio"
+name = "Diagrams (.drawio)"
+version = "0.1.0"
+description = "Edit .drawio, .dio and .drawio.svg diagrams in an editor tab, with the open-source draw.io editor bundled in the package: it works offline and diagrams never leave the machine. Edits go to the file's document, so Undo, Save and the dirty mark are the IDE's. Not affiliated with draw.io."
+authors = ["Mansur Akhmadi"]
+homepage = "https://github.com/mansur-akhmadi/openidea-drawio"
+license = "Apache-2.0"
+change-notes = "0.1.0 — first release: the draw.io 32.7.4 editor for .drawio, .dio and .drawio.svg files, following the IDE theme; a New › Diagram (.drawio) template."
+categories = ["tools"]
+icon = "icons/diagram.svg"
+icon-dark = "icons/diagram_dark.svg"
+engines.openidea = "^1.2"
+
+# No code and no capabilities: the editor is a web page of the package, which
+# reads and edits only the document of the tab it is open in.
+
+[[contributes.customEditors]]
+id = "editor"
+title = "Diagram"
+patterns = ["*.drawio", "*.dio", "*.drawio.svg"]
+priority = "default"
+web = "web/index.html"
+
+[[contributes.fileIcons]]
+id = "diagram"
+patterns = ["*.drawio", "*.dio", "*.drawio.svg"]
+icon = "icons/diagram.svg"
+iconDark = "icons/diagram_dark.svg"
+
+[[contributes.fileTemplates]]
+id = "diagram"
+name = "Diagram (.drawio)"
+extension = "drawio"
+path = "templates/diagram.drawio"
