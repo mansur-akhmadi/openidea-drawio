@@ -4,7 +4,6 @@
  * .drawio.svg files, broken files, and that nothing leaves the page's origin.
  *
  *   node scripts/build.js && node --test e2e/
- *   SHOTS=docs node --test e2e/     # also writes the README's screenshots
  */
 "use strict";
 
@@ -252,18 +251,5 @@ for (const engine of ENGINES) {
       assert.deepEqual(errors, []);
       await page.close();
     });
-
-    if (process.env.SHOTS && engine === "chromium") {
-      await t.test("screenshots", async () => {
-        fs.mkdirSync(process.env.SHOTS, { recursive: true });
-        for (const dark of [false, true]) {
-          const { page, frame } = await open(browser, server, "services.drawio", SAMPLE, { dark });
-          await ready(frame);
-          await frame.waitForTimeout(500);
-          await page.screenshot({ path: path.join(process.env.SHOTS, dark ? "editor-dark.png" : "editor-light.png") });
-          await page.close();
-        }
-      });
-    }
   });
 }

@@ -4,10 +4,10 @@ Opens `.drawio`, `.dio` and `.drawio.svg` files in an [OpenIDEA](https://github.
 editor tab with the open-source [draw.io](https://github.com/jgraph/drawio) editor (32.7.4),
 bundled in the package. It works offline, and diagrams never leave the machine.
 
-![The editor in a tab, light theme](docs/editor-light.png)
+![A .drawio file in an OpenIDEA editor tab, light theme](docs/ide-light.png)
 
 - **The file's document.** Every change in the diagram is one edit of the file's document: the
-  text editor of the same file follows, Undo in the IDE steps back one change at a time, and
+  text editor of the same file follows, Undo there steps back one diagram change at a time, and
   Save, the dirty mark and the close prompt are the IDE's. ⌘S / Ctrl+S saves, as in other
   editors. Changes made elsewhere (the text editor, Undo, Git) are loaded back into the diagram.
 - **`.drawio.svg`.** The image is rewritten on every change with the diagram in its `content`
@@ -19,7 +19,11 @@ bundled in the package. It works offline, and diagrams never leave the machine.
 - **New diagram.** _New › Diagram (.drawio)_ creates an empty diagram; an empty file opens as one.
 - Line endings (LF or CRLF), the final newline and the XML declaration of a file are kept.
 
-![The editor with the IDE's dark theme](docs/editor-dark.png)
+![The same diagram with the IDE's dark theme](docs/ide-dark.png)
+
+![A .drawio.svg file in the editor](docs/ide-svg.png)
+
+![The diagram beside its XML (Open as Text in a split)](docs/ide-split.png)
 
 ## Permissions
 
@@ -58,7 +62,7 @@ openidea-plugin pack . --key <key> --publisher mansur
 `pnpm e2e` reads the IDE's frame bridge from an OpenIDEA checkout (`$OPENIDEA_DIR`, default
 `../openidea`) and checks loading, writing edits, changes from elsewhere, Save, the theme,
 `.drawio.svg` files, broken files, and that the page requests nothing outside its own files.
-`SHOTS=docs pnpm e2e` writes the screenshots above (taken in that harness).
+The screenshots above are of OpenIDEA 0.1.55 built from `main` (ae34054), on macOS.
 
 ## License
 
